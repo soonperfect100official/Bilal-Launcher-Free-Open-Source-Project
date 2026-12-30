@@ -1,0 +1,19 @@
+name: Build APK
+on: [push, workflow_dispatch]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: unzip -o BilalFixed.zip
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: 17 }
+      - uses: gradle/actions/setup-gradle@v4
+        with: { gradle-version: '8.9' }
+      - run: gradle assembleDebug
+        working-directory: Bilal-Launcher-15.1
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Bilal-Launcher-15.1-APK
+          path: Bilal-Launcher-15.1/app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
